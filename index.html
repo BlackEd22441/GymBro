@@ -26,8 +26,8 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font:15px/1.4 system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx);font-variant-numeric:tabular-nums;overscroll-behavior-y:contain}
 main{max-width:520px;margin:auto;padding:0 14px calc(170px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:8;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid transparent}
-h1{font-size:19px;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:8;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+h1{font-size:18.5px;letter-spacing:-.02em}
 h2{font-size:18px;letter-spacing:-.01em}
 h3{font-size:15.5px}
 small,.mut{color:var(--mut);font-size:12.5px}
@@ -44,13 +44,15 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .errbtn{background:var(--errs);color:var(--err)}
 .w{width:100%}
 .sm{min-height:36px;padding:0 10px;font-size:12.5px;border-radius:10px}
-.hdr-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hdr-acts{display:flex;align-items:center;gap:5px;flex-shrink:0}
 .pill-on{background:var(--acs);color:var(--ac)}
 .card{display:block;background:var(--card);border-radius:20px;padding:15px;margin-top:12px;border:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.hero-card{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line))}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .col{display:grid;gap:10px;margin-top:12px}
 .g2,.g3,.g4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tab{display:none}.tab.on{display:block}
 .pills{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
@@ -99,7 +101,7 @@ textarea{font-size:12.5px;line-height:1.45;margin-top:10px;font-family:ui-monosp
 .cal-cell{min-height:36px;padding:0;border-radius:10px;background:var(--field);font-size:12px;font-weight:600;display:grid;place-items:center;position:relative;border:1.5px solid transparent}
 .cal-cell.empty{background:none;pointer-events:none}
 .cal-cell.trained{background:var(--oks);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-.cal-cell.sat{background:color-mix(in srgb,var(--line) 35%,transparent);color:var(--mut);border-style:dashed;border-color:var(--line)}
+.cal-cell.rest{background:color-mix(in srgb,var(--line) 35%,transparent);color:var(--mut);border-style:dashed;border-color:var(--line)}
 .cal-cell.today{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .cal-cell.sel{outline:2px solid var(--tx);outline-offset:1px}
 .cal-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:var(--mut)}
@@ -126,7 +128,7 @@ nav svg{width:46px;height:28px;padding:4px 12px;border-radius:14px;fill:none;str
 nav .on{color:var(--tx)}nav .on svg{background:var(--acs);color:var(--ac)}
 
 #fab{position:fixed;right:max(14px,calc(50% - 246px));bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;min-height:52px;padding:0 16px;border-radius:16px;font-size:16.5px;box-shadow:0 6px 18px #0006}
-dialog{border:0;width:100%;max-width:520px;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--tx)}
+dialog{border:0;width:100%;max-width:520px;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--tx);max-height:90dvh;overflow-y:auto}
 dialog>div{padding:20px 20px calc(22px + env(safe-area-inset-bottom))}
 dialog::backdrop{background:#000a}
 dialog[open]{animation:up .22s ease-out}
@@ -134,6 +136,7 @@ dialog[open]{animation:up .22s ease-out}
 #big{font-size:68px;font-weight:800;text-align:center}
 #toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:12;width:max-content;max-width:90%;padding:11px 17px;border-radius:24px;background:var(--tx);color:var(--bg);font-weight:600;font-size:13.5px;transform:translate(-50%,-220%);visibility:hidden;transition:.2s;pointer-events:none;box-shadow:0 6px 20px #0005}
 #toast.on{transform:translate(-50%,0);visibility:visible}
+.hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -141,56 +144,90 @@ dialog[open]{animation:up .22s ease-out}
 <div id="toast" role="status"></div>
 <main>
 <header>
-  <div>
-    <h1>Guia do Aventureiro</h1>
+  <div style="min-width:0">
+    <h1 id="appTitle">Guia do Aventureiro</h1>
     <small id="today"></small>
   </div>
   <div class="hdr-acts">
     <button id="vidToggleBtn" class="sm" data-a="toggleVideos" aria-label="Mostrar ou ocultar vídeos de execução"></button>
+    <button class="sm" data-a="openProfile" aria-label="Preferências e perfil">⚙</button>
     <button id="themeBtn" class="sm" data-a="theme" aria-label="Alternar tema"></button>
   </div>
 </header>
 
 <!-- ===================== ABA 1: TREINO ===================== -->
 <section class="tab on" id="treino">
-  <div class="pills" id="days"></div>
-
-  <div class="card">
-    <div class="row">
-      <div>
-        <h2 id="wTitle"></h2>
-        <small id="wSub"></small>
+  <!-- Estado Inicial Zerado (aparece quando não há treinos cadastrados) -->
+  <div id="emptyWelcome" class="card hero-card hidden">
+    <h2>Bem-vindo! Seu app está zerado</h2>
+    <p class="mut" style="margin-top:6px">Monte sua própria divisão de treinos, use um modelo em branco ou importe sua ficha e histórico direto do Gemini.</p>
+    <div class="col">
+      <button class="pri" data-a="openNewDay">+ Criar meu primeiro treino</button>
+      <div class="g2">
+        <button data-a="openTemplates">⚡ Modelos prontos</button>
+        <button class="pill-on" data-tab="sincronizar">🤖 Importar do Gemini</button>
       </div>
-      <b id="prog" style="flex-shrink:0"></b>
-    </div>
-    <div class="seg" id="seg"></div>
-    <div class="g2">
-      <button class="sm" data-a="reset">↺ Resetar checks</button>
-      <button class="sm pill-on" data-tab="catalogo">📚 Catálogo</button>
     </div>
   </div>
 
-  <input id="q" type="search" placeholder="Buscar exercício na ficha (todos os dias)" aria-label="Buscar exercício" style="margin-top:12px">
-  <div id="exList"></div>
+  <!-- Área Ativa de Treino -->
+  <div id="workoutArea">
+    <div class="pills" id="days"></div>
 
-  <details class="card">
-    <summary>+ Criar exercício personalizado neste dia</summary>
-    <div class="col">
-      <input id="nName" placeholder="Nome do exercício (ex: Remada Curvada)">
-      <div class="g2">
-        <label>Séries<input id="nSets" type="number" inputmode="numeric" value="3" min="1" max="8"></label>
-        <label>Nota<input id="nNote" placeholder="Opcional"></label>
+    <div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div style="min-width:0">
+          <div class="row" style="justify-content:flex-start;gap:4px">
+            <h2 id="wTitle"></h2>
+            <button class="x" style="min-width:30px;min-height:30px;font-size:13px" data-a="openEditDay" aria-label="Editar dia de treino">✎</button>
+          </div>
+          <small id="wSub"></small>
+        </div>
+        <b id="prog" style="flex-shrink:0"></b>
       </div>
-      <label>Link de vídeo YouTube (opcional)<input id="nVideo" type="url" placeholder="https://youtu.be/..."></label>
-      <button class="pri" data-a="addEx">Salvar exercício</button>
+      <div class="seg" id="seg"></div>
+      <div class="g2">
+        <button class="sm" data-a="reset">↺ Resetar checks</button>
+        <button class="sm pill-on" data-tab="catalogo">📚 Catálogo</button>
+      </div>
     </div>
-  </details>
+
+    <input id="q" type="search" placeholder="Buscar exercício na ficha (todos os dias)" aria-label="Buscar exercício" style="margin-top:12px">
+    <div id="exList"></div>
+
+    <details class="card">
+      <summary>+ Criar exercício personalizado neste dia</summary>
+      <div class="col">
+        <input id="nName" placeholder="Nome do exercício (ex: Remada Curvada)">
+        <div class="g2">
+          <label>Séries<input id="nSets" type="number" inputmode="numeric" value="3" min="1" max="8"></label>
+          <label>Nota<input id="nNote" placeholder="Opcional"></label>
+        </div>
+        <label>Link de vídeo YouTube (opcional)<input id="nVideo" type="url" placeholder="https://youtu.be/..."></label>
+        <button class="pri" data-a="addEx">Salvar exercício</button>
+      </div>
+    </details>
+  </div>
 
   <!-- Mobilidade Diária -->
   <div class="card">
-    <div class="row"><h3>Mobilidade Diária (30s)</h3><small id="mobN"></small></div>
+    <div class="row">
+      <h3>Mobilidade Diária</h3>
+      <small id="mobN"></small>
+    </div>
     <div class="col" id="mob"></div>
-    <p class="mut" style="margin-top:10px">Sábado: descanso total.</p>
+    <details style="margin-top:10px">
+      <summary style="font-size:12.5px;color:var(--ac)">+ Gerenciar itens de mobilidade</summary>
+      <div class="col">
+        <input id="mobNewTitle" placeholder="Ex: Cócoras Profundas">
+        <input id="mobNewSub" placeholder="Duração / nota (ex: 30s cada lado)">
+        <div class="g2">
+          <button class="sm pri" data-a="addMobItem">Adicionar item</button>
+          <button class="sm" data-a="loadMobDefault">Carregar rotina básica</button>
+        </div>
+      </div>
+    </details>
+    <p class="mut" id="restDayNote" style="margin-top:10px"></p>
   </div>
 
   <!-- Calendário de Constância (Streak) -->
@@ -213,9 +250,12 @@ dialog[open]{animation:up .22s ease-out}
     <div class="cal-head"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
     <div class="cal-grid" id="calGrid"></div>
     <div id="calDetail" class="row" style="margin-top:10px;min-height:36px"></div>
-    <div class="cal-legend">
-      <span><i class="dot-l" style="background:var(--ok)"></i>Treinado</span>
-      <span><i class="dot-l" style="border:1.5px dashed var(--line)"></i>Sáb: descanso planejado</span>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap">
+      <div class="cal-legend" style="margin-top:0">
+        <span><i class="dot-l" style="background:var(--ok)"></i>Treinado</span>
+        <span><i class="dot-l" style="border:1.5px dashed var(--line)"></i>Descanso planejado</span>
+      </div>
+      <button class="sm" data-a="openProfile">⚙ Descanso</button>
     </div>
   </div>
 </section>
@@ -290,13 +330,32 @@ dialog[open]{animation:up .22s ease-out}
       <small>Toque e digite o peso</small>
     </div>
     <div class="wrap" id="presets"></div>
+    <details style="margin-top:10px">
+      <summary style="font-size:12.5px;color:var(--ac)">+ Criar atalho personalizado</summary>
+      <div class="col">
+        <input id="pName" placeholder="Nome (ex: Hambúrguer 56g ou Shake)">
+        <div class="g2">
+          <label>Peso/Qtd base<input id="pBase" type="number" inputmode="decimal" value="100"></label>
+          <label>Unidade
+            <select id="pUnit"><option value="g">g</option><option value="ml">ml</option><option value="porção">porção</option></select>
+          </label>
+        </div>
+        <div class="g4">
+          <label>Kcal<input id="pKcal" type="number" inputmode="decimal" placeholder="0"></label>
+          <label>Prot<input id="pProt" type="number" inputmode="decimal" step="0.1" placeholder="0"></label>
+          <label>Carb<input id="pCarb" type="number" inputmode="decimal" step="0.1" placeholder="0"></label>
+          <label>Gord<input id="pFat" type="number" inputmode="decimal" step="0.1" placeholder="0"></label>
+        </div>
+        <button class="sm pri" data-a="addPreset">Salvar atalho</button>
+      </div>
+    </details>
   </div>
 
   <!-- Registrar Manual -->
   <div class="card">
     <h3>Registrar Refeição</h3>
     <div class="col">
-      <input id="mName" placeholder="Ex: 168g hambúrguer + 2 ovos" aria-label="Nome da refeição">
+      <input id="mName" placeholder="Ex: 150g frango + 120g arroz" aria-label="Nome da refeição">
       <div class="g4">
         <label>Kcal<input id="m_kcal" type="number" inputmode="decimal" min="0" placeholder="0"></label>
         <label>Prot (g)<input id="m_prot" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></label>
@@ -328,7 +387,10 @@ dialog[open]{animation:up .22s ease-out}
 <!-- ===================== ABA 4: PESO ===================== -->
 <section class="tab" id="peso">
   <div class="card">
-    <div class="row"><h2>Evolução Corporal</h2><small>1,75 m</small></div>
+    <div class="row">
+      <h2>Evolução Corporal</h2>
+      <button class="sm" id="heightBadge" data-a="openProfile"></button>
+    </div>
     <div class="g3 col">
       <div class="stat"><small>Atual</small><b id="wCur"></b></div>
       <div class="stat"><small>Variação</small><b id="wDiff"></b></div>
@@ -338,7 +400,7 @@ dialog[open]{animation:up .22s ease-out}
     <p id="tip" aria-live="polite"></p>
     <div class="g2">
       <label>Data<input id="wDate" type="date"></label>
-      <label>Peso (kg)<input id="wVal" type="number" inputmode="decimal" step="0.1" placeholder="89.5"></label>
+      <label>Peso (kg)<input id="wVal" type="number" inputmode="decimal" step="0.1" placeholder="Ex: 75.0"></label>
     </div>
     <div class="col"><button class="pri" data-a="addW">Registrar Peso</button></div>
   </div>
@@ -351,13 +413,13 @@ dialog[open]{animation:up .22s ease-out}
 <!-- ===================== ABA 5: SINCRONIZAR ===================== -->
 <section class="tab" id="sincronizar">
   <!-- Importar do Gemini -->
-  <div class="card">
+  <div class="card hero-card">
     <div class="row">
       <h2>Importar do Gemini</h2>
       <button class="sm" data-a="pasteGemini">📋 Colar</button>
     </div>
-    <p class="mut" style="margin-top:4px">Cole o bloco JSON que o Gemini gerar para lançar refeições, água, peso, metas ou atualizar treinos sem apagar seus dados.</p>
-    <textarea id="geminiIn" rows="5" placeholder='Ex: {"meals":[{"name":"150g Patinho","kcal":323,"prot":45,"carb":0,"fat":14.3}],"waterAdd":500}' aria-label="JSON do Gemini"></textarea>
+    <p class="mut" style="margin-top:4px">Aceita tanto <b>lançamentos rápidos do dia</b> quanto um <b>perfil completo</b> (preferências, treinos, histórico de pesos, refeições, água, metas e dias treinados).</p>
+    <textarea id="geminiIn" rows="6" placeholder='Cole aqui o bloco JSON gerado pelo Gemini (com ou sem ```json)...' aria-label="JSON do Gemini"></textarea>
     <div class="g2" style="margin-top:10px">
       <button class="pri" data-a="importGemini">Aplicar no App</button>
       <button data-a="clearGemini">Limpar</button>
@@ -381,15 +443,15 @@ dialog[open]{animation:up .22s ease-out}
 
   <!-- Backup Local -->
   <div class="card">
-    <h3>Backup Local (JSON)</h3>
-    <p class="mut" style="margin-top:4px">Exporte ou restaure todos os dados salvos neste aparelho.</p>
+    <h3>Backup & Arquivo de Perfil (JSON)</h3>
+    <p class="mut" style="margin-top:4px">Exporte todos os seus dados para guardar ou importe um arquivo `.json` (como seu perfil pessoal).</p>
     <div class="g2 col">
       <button data-a="export">Exportar JSON</button>
-      <button data-a="import">Importar JSON</button>
+      <button data-a="import">Importar Arquivo</button>
     </div>
     <input type="file" id="file" accept=".json,application/json" hidden>
     <div class="col">
-      <button class="errbtn" data-a="wipe">Resetar para Padrão Inicial</button>
+      <button class="errbtn" data-a="wipe">Zerar App Completamente</button>
     </div>
   </div>
 </section>
@@ -436,6 +498,67 @@ dialog[open]{animation:up .22s ease-out}
   <div class="g2 col">
     <button data-a="close">Cancelar</button>
     <button class="pri" data-a="saveEdit">Salvar</button>
+  </div>
+</div></dialog>
+
+<!-- Modal Criar/Editar Dia de Treino -->
+<dialog id="dDay"><div>
+  <div class="row">
+    <h3 id="dDayTitle">Novo dia de treino</h3>
+    <button class="sm" data-a="close">Fechar</button>
+  </div>
+  <div class="col">
+    <label>Nome do treino<input id="dayLbl" placeholder="Ex: Treino A, Push A (Seg), Pernas..."></label>
+    <label>Descrição / Grupos musculares<input id="daySub" placeholder="Ex: Peito, Ombros & Tríceps"></label>
+  </div>
+  <div class="g2 col">
+    <button id="dayDelBtn" class="errbtn hidden" data-a="delDay">Excluir dia</button>
+    <button class="pri" id="daySaveBtn" data-a="saveDay" style="grid-column:span 2">Salvar treino</button>
+  </div>
+</div></dialog>
+
+<!-- Modal Modelos Prontos (em branco, sem cargas pessoais) -->
+<dialog id="dTpl"><div>
+  <div class="row">
+    <h3>Modelos em Branco</h3>
+    <button class="sm" data-a="close">Fechar</button>
+  </div>
+  <p class="mut" style="margin-top:4px">Escolha uma divisão base sem cargas preenchidas para começar rápido e editar como quiser.</p>
+  <div class="col">
+    <button class="item" data-a="applyTpl" data-id="abc">
+      <span><b>ABC Clássico (3 dias)</b><br><small>Peito/Tríceps · Costas/Bíceps · Pernas/Ombros</small></span><b>→</b>
+    </button>
+    <button class="item" data-a="applyTpl" data-id="ppl5">
+      <span><b>Push / Pull / Legs (5 dias)</b><br><small>Push A · Pull A · Legs · Push B · Pull B</small></span><b>→</b>
+    </button>
+    <button class="item" data-a="applyTpl" data-id="ul4">
+      <span><b>Upper / Lower (4 dias)</b><br><small>Superior A · Inferior A · Superior B · Inferior B</small></span><b>→</b>
+    </button>
+    <button class="item" data-a="applyTpl" data-id="fb3">
+      <span><b>Full Body (3 dias)</b><br><small>Treino completo de corpo inteiro (A, B, C)</small></span><b>→</b>
+    </button>
+  </div>
+</div></dialog>
+
+<!-- Modal Preferências / Perfil -->
+<dialog id="dProfile"><div>
+  <div class="row">
+    <h3>Perfil & Preferências</h3>
+    <button class="sm" data-a="close">Fechar</button>
+  </div>
+  <div class="col">
+    <label>Seu nome (opcional)<input id="pfName" placeholder="Ex: João, Ana..."></label>
+    <label>Altura (opcional)<input id="pfHeight" placeholder="Ex: 1,75 m"></label>
+    <div>
+      <small style="display:block;margin-bottom:6px">Dias de descanso planejado (não quebram seu streak):</small>
+      <div class="g7" id="pfRestDays"></div>
+    </div>
+    <div class="g3">
+      <label>Meta Kcal<input id="pfKcal" type="number" inputmode="numeric"></label>
+      <label>Proteína (g)<input id="pfProt" type="number" inputmode="numeric"></label>
+      <label>Água (ml)<input id="pfWater" type="number" inputmode="numeric" step="100"></label>
+    </div>
+    <button class="pri" data-a="saveProfile">Salvar Preferências</button>
   </div>
 </div></dialog>
 
@@ -488,110 +611,169 @@ const num=n=>Number(n||0).toFixed(1).replace(/\.0$/,'');
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const clone=o=>JSON.parse(JSON.stringify(o));
 const parseKg=v=>{const n=parseFloat(String(v||'').replace(',','.'));return Number.isFinite(n)&&n>0?n:0};
+const DOW_SHORT=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DOW_FULL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 
+/* Estado 100% zerado para novos usuários */
 const DEFAULT_STATE = {
   theme: 'dark',
   showVideos: true,
-  activeWorkoutId: 'push_a',
-  goals: { kcal: 2100, prot: 155, water: 3000 },
-  workouts: {
-    push_a: {
-      label: 'Push A (Seg)',
-      subtitle: 'Peito, Ombros & Tríceps • Base 21/12',
-      exercises: [
-        { id: 'ex1', name: 'Supino Inclinado 30° (Halteres)', note: 'Próxima: testar 10 kg cada', video: '', sets: [{ kg: '8', reps: '12', done: true }, { kg: '8', reps: '12', done: true }, { kg: '8', reps: '12', done: true }] },
-        { id: 'ex2', name: 'Crucifixo na Polia', note: '10 kg controlado', video: '', sets: [{ kg: '10', reps: '12', done: true }, { kg: '10', reps: '10', done: true }, { kg: '10', reps: '16', done: true }] },
-        { id: 'ex3', name: 'Crucifixo na Máquina (Braços Abertos)', note: 'Sem apertar pegada, aproximando cotovelos', video: '', sets: [{ kg: '25', reps: '13', done: true }, { kg: '30', reps: '10', done: true }, { kg: '30', reps: '10', done: true }] },
-        { id: 'ex4', name: 'Desenvolvimento (Ombro Articulado)', note: '20 kg total (10 kg/lado), controlado', video: '', sets: [{ kg: '20', reps: '12', done: true }, { kg: '20', reps: '11', done: true }, { kg: '20', reps: '10', done: true }] },
-        { id: 'ex5', name: 'Elevação Lateral (Halteres)', note: 'Descida controlada', video: '', sets: [{ kg: '6', reps: '15', done: true }, { kg: '4', reps: '14', done: true }, { kg: '4', reps: '14', done: true }] },
-        { id: 'ex6', name: 'Extensão de Tríceps na Polia', note: 'Cotovelos fixos', video: '', sets: [{ kg: '30', reps: '12', done: true }, { kg: '25', reps: '12', done: true }, { kg: '25', reps: '12', done: true }] },
-        { id: 'ex7', name: 'Tríceps Francês com Corda (Polia)', note: 'Amplitude completa', video: '', sets: [{ kg: '25', reps: '12', done: true }, { kg: '25', reps: '12', done: true }, { kg: '25', reps: '12', done: true }] }
-      ]
-    },
-    pull_a: {
-      label: 'Pull A (Ter)',
-      subtitle: 'Costas, Posterior de Ombro, Bíceps & Antebraço',
-      exercises: [
-        { id: 'pa1', name: 'Puxada Frontal', note: 'Peito aberto, puxar com cotovelos', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pa2', name: 'Remada Baixa', note: 'Segurar 1s atrás', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pa3', name: 'Remada Unilateral', note: 'Puxar na direção do quadril', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pa4', name: 'Face Pull / Crucifixo Inverso', note: 'Posterior de ombro', video: '', sets: [{kg:'',reps:'15',done:false},{kg:'',reps:'15',done:false},{kg:'',reps:'15',done:false}] },
-        { id: 'pa5', name: 'Rosca Direta', note: 'Sem balançar o tronco', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pa6', name: 'Rosca Inversa (Antebraço)', note: 'Base 10 kg', video: '', sets: [{kg:'10',reps:'12',done:false},{kg:'10',reps:'12',done:false}] }
-      ]
-    },
-    legs: {
-      label: 'Legs (Qua)',
-      subtitle: 'Quadríceps, Posterior, Glúteos & Panturrilha',
-      exercises: [
-        { id: 'lg1', name: 'Agachamento Livre ou Hack', note: 'Boa amplitude', video: '', sets: [{kg:'',reps:'10',done:false},{kg:'',reps:'10',done:false},{kg:'',reps:'10',done:false}] },
-        { id: 'lg2', name: 'Leg Press 45°', note: 'Não travar os joelhos', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'lg3', name: 'Cadeira Extensora', note: '1s de pausa no topo', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'lg4', name: 'Mesa ou Cadeira Flexora', note: 'Controlar a volta', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'lg5', name: 'Panturrilha em Pé ou Sentado', note: 'Alongar bem embaixo', video: '', sets: [{kg:'',reps:'15',done:false},{kg:'',reps:'15',done:false},{kg:'',reps:'15',done:false}] }
-      ]
-    },
-    push_b: {
-      label: 'Push B (Qui)',
-      subtitle: 'Peito, Ombros & Tríceps (Variação)',
-      exercises: [
-        { id: 'pb1', name: 'Supino Reto (Máquina ou Halter)', note: 'Foco em progressão', video: '', sets: [{kg:'',reps:'10',done:false},{kg:'',reps:'10',done:false},{kg:'',reps:'10',done:false}] },
-        { id: 'pb2', name: 'Supino Inclinado (Máquina)', note: 'Controlado', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pb3', name: 'Crucifixo na Máquina', note: 'Braços abertos', video: '', sets: [{kg:'30',reps:'12',done:false},{kg:'30',reps:'12',done:false},{kg:'30',reps:'12',done:false}] },
-        { id: 'pb4', name: 'Elevação Lateral (Polia ou Halter)', note: 'Tensão constante', video: '', sets: [{kg:'4',reps:'15',done:false},{kg:'4',reps:'15',done:false},{kg:'4',reps:'15',done:false}] },
-        { id: 'pb5', name: 'Tríceps Corda (Polia)', note: 'Abrir a corda no final', video: '', sets: [{kg:'25',reps:'12',done:false},{kg:'25',reps:'12',done:false},{kg:'25',reps:'12',done:false}] }
-      ]
-    },
-    pull_b: {
-      label: 'Pull B (Sex)',
-      subtitle: 'Costas, Bíceps & Posterior (Variação)',
-      exercises: [
-        { id: 'pl1', name: 'Puxada Supinada ou Neutra', note: 'Foco em dorsal', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pl2', name: 'Remada Articulada', note: 'Peito apoiado', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pl3', name: 'Pulldown na Polia', note: 'Braços semi-estendidos', video: '', sets: [{kg:'',reps:'15',done:false},{kg:'',reps:'15',done:false},{kg:'',reps:'15',done:false}] },
-        { id: 'pl4', name: 'Rosca Martelo (Halteres)', note: 'Bíceps + braquiorradial', video: '', sets: [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}] },
-        { id: 'pl5', name: 'Rosca Inversa (Antebraço)', note: 'Finalizador', video: '', sets: [{kg:'10',reps:'12',done:false},{kg:'10',reps:'12',done:false}] }
-      ]
-    }
-  },
+  profile: { name: '', height: '', restDays: [] },
+  activeWorkoutId: '',
+  goals: { kcal: 2000, prot: 120, water: 2500 },
+  workouts: {},
+  mobilityItems: [],
   mobilityByDate: {},
+  mealPresets: null, // null -> usa DEFAULT_MEAL_PRESETS genéricos
   mealsByDate: {},
   waterByDate: {},
   creatineByDate: {},
-  workoutLogByDate: { '2026-12-21': { workoutId: 'push_a', label: 'Push A (Seg)', doneSets: 21, totalSets: 21 } },
+  workoutLogByDate: {},
   exercisePRs: {},
-  weights: [
-    { date: '2026-12-15', kg: 89.0 },
-    { date: '2026-12-21', kg: 90.0 }
-  ]
+  weights: []
 };
 
-const MOBILITY_ITEMS = [
+const BASIC_MOBILITY = [
   { id: 'cocoras', title: 'Cócoras Profundas', sub: '1–2 min acumulados' },
   { id: 'batente', title: 'Alongamento no Batente de Porta', sub: 'Abrir peitoral • 30s' },
   { id: 'cavaleiro', title: 'Flexor de Quadril (Cavaleiro)', sub: '30s cada perna' },
   { id: 'pescoco', title: 'Rotação de Pescoço', sub: 'Controlada • 30s' }
 ];
 
-/* Atalhos com base em gramas/unidades para cálculo na balança */
-const MEAL_PRESETS = [
-  { name: 'Frango grelhado/desfiado', unit: 'g', baseQty: 100, quick: [100, 150, 200, 250], kcal: 165, prot: 31, carb: 0, fat: 3.6, hint: 'Base 100g cozido' },
-  { name: 'Patinho moído', unit: 'g', baseQty: 100, quick: [100, 150, 200], kcal: 215, prot: 30, carb: 0, fat: 9.5, hint: 'Base 100g grelhado/refogado' },
-  { name: 'Arroz branco cozido', unit: 'g', baseQty: 100, quick: [100, 150, 200, 250], kcal: 128, prot: 2.5, carb: 28, fat: 0.2, hint: 'Base 100g cozido' },
+const DEFAULT_MEAL_PRESETS = [
+  { name: 'Frango grelhado', unit: 'g', baseQty: 100, quick: [100, 150, 200], kcal: 165, prot: 31, carb: 0, fat: 3.6, hint: 'Base 100g cozido' },
+  { name: 'Patinho moído', unit: 'g', baseQty: 100, quick: [100, 150, 200], kcal: 215, prot: 30, carb: 0, fat: 9.5, hint: 'Base 100g grelhado' },
+  { name: 'Arroz branco cozido', unit: 'g', baseQty: 100, quick: [100, 150, 200], kcal: 128, prot: 2.5, carb: 28, fat: 0.2, hint: 'Base 100g cozido' },
   { name: 'Feijão cozido', unit: 'g', baseQty: 100, quick: [80, 100, 150], kcal: 76, prot: 4.8, carb: 13.6, fat: 0.5, hint: 'Base 100g com caldo' },
-  { name: 'Ovo inteiro', unit: 'g', baseQty: 50, quick: [50, 100, 150, 200], kcal: 72, prot: 6, carb: 0.5, fat: 5, hint: '1 ovo médio ≈ 50g' },
-  { name: 'Hambúrguer (56g)', unit: 'g', baseQty: 56, quick: [56, 112, 168], kcal: 76, prot: 10, carb: 1.4, fat: 3.4, hint: '1 unidade = 56g' },
-  { name: 'Pão + 3 ovos + 30g queijo', unit: 'porção', baseQty: 1, quick: [0.5, 1, 1.5, 2], kcal: 430, prot: 29, carb: 28, fat: 22, hint: 'Combo completo (1 porção)' },
+  { name: 'Ovo inteiro', unit: 'g', baseQty: 50, quick: [50, 100, 150], kcal: 72, prot: 6, carb: 0.5, fat: 5, hint: '1 ovo médio ≈ 50g' },
+  { name: 'Macarrão cozido', unit: 'g', baseQty: 100, quick: [100, 150, 200], kcal: 131, prot: 5, carb: 25, fat: 1.1, hint: 'Base 100g cozido' },
   { name: 'Queijo muçarela', unit: 'g', baseQty: 100, quick: [20, 30, 50], kcal: 300, prot: 22, carb: 2.2, fat: 22, hint: 'Base 100g' },
-  { name: 'Whey Protein', unit: 'g', baseQty: 30, quick: [30, 45, 60], kcal: 120, prot: 24, carb: 3, fat: 1.5, hint: '1 scoop ≈ 30g' },
   { name: 'Pão francês', unit: 'g', baseQty: 50, quick: [50, 100], kcal: 150, prot: 4.5, carb: 29, fat: 1.5, hint: '1 unidade ≈ 50g' },
+  { name: 'Whey Protein', unit: 'g', baseQty: 30, quick: [30, 45, 60], kcal: 120, prot: 24, carb: 3, fat: 1.5, hint: '1 scoop ≈ 30g' },
   { name: 'Aveia em flocos', unit: 'g', baseQty: 100, quick: [30, 50, 80], kcal: 389, prot: 14, carb: 66, fat: 7, hint: 'Base 100g' },
   { name: 'Leite integral', unit: 'ml', baseQty: 100, quick: [150, 200, 300], kcal: 61, prot: 3.2, carb: 4.8, fat: 3.3, hint: 'Base 100ml' }
 ];
 
-/* Catálogo Completo de Exercícios & Máquinas */
+/* Modelos iniciais em branco (sem cargas pessoais) */
+const mkEx=(id,name,note,sets=3,reps='12')=>({id,name,note,video:'',sets:Array.from({length:sets},()=>({kg:'',reps,done:false}))});
+const WORKOUT_TEMPLATES = {
+  abc: {
+    treino_a: { label: 'Treino A', subtitle: 'Peito, Ombros & Tríceps', exercises: [
+      mkEx('a1','Supino Reto (Halteres)','Escápulas retraídas',3,'10'),
+      mkEx('a2','Supino Inclinado na Máquina','Controlado',3,'12'),
+      mkEx('a3','Peck Deck / Voador (Crucifixo Máquina)','Aproximando cotovelos',3,'12'),
+      mkEx('a4','Elevação Lateral (Halteres)','Descida controlada',3,'15'),
+      mkEx('a5','Tríceps Corda (Polia)','Abrir a corda no final',3,'12')
+    ]},
+    treino_b: { label: 'Treino B', subtitle: 'Costas, Posterior & Bíceps', exercises: [
+      mkEx('b1','Puxada Frontal (Pegada Aberta)','Peito aberto',3,'12'),
+      mkEx('b2','Remada Baixa (Triângulo)','Segurar 1s atrás',3,'12'),
+      mkEx('b3','Face Pull (Corda na Polia)','Posterior de ombro',3,'15'),
+      mkEx('b4','Rosca Direta (Barra W ou Reta)','Sem balançar tronco',3,'12'),
+      mkEx('b5','Rosca Martelo (Halteres ou Corda)','Pegada neutra',3,'12')
+    ]},
+    treino_c: { label: 'Treino C', subtitle: 'Pernas & Panturrilha', exercises: [
+      mkEx('c1','Agachamento Hack Machine','Boa amplitude',3,'10'),
+      mkEx('c2','Leg Press 45°','Não travar joelhos',3,'12'),
+      mkEx('c3','Cadeira Extensora','1s de pausa no topo',3,'12'),
+      mkEx('c4','Cadeira Flexora (Sentado)','Controlar a volta',3,'12'),
+      mkEx('c5','Panturrilha em Pé (Máquina)','Alongar bem embaixo',4,'15')
+    ]}
+  },
+  ppl5: {
+    push_a: { label: 'Push A', subtitle: 'Peito, Ombros & Tríceps', exercises: [
+      mkEx('pa1','Supino Inclinado 30° (Halteres)','Controlado',3,'12'),
+      mkEx('pa2','Peck Deck / Voador (Crucifixo Máquina)','Aproximar cotovelos',3,'12'),
+      mkEx('pa3','Desenvolvimento na Máquina (Articulado)','Descida controlada',3,'12'),
+      mkEx('pa4','Elevação Lateral (Halteres)','Tensão constante',3,'15'),
+      mkEx('pa5','Tríceps Pulley (Barra Reta ou V)','Cotovelos fixos',3,'12')
+    ]},
+    pull_a: { label: 'Pull A', subtitle: 'Costas, Posterior & Bíceps', exercises: [
+      mkEx('la1','Puxada Frontal (Pegada Aberta)','Puxar com cotovelos',3,'12'),
+      mkEx('la2','Remada Baixa (Triângulo)','Segurar 1s atrás',3,'12'),
+      mkEx('la3','Remada Unilateral (Serrote)','Na direção do quadril',3,'12'),
+      mkEx('la4','Face Pull (Corda na Polia)','Posterior de ombro',3,'15'),
+      mkEx('la5','Rosca Direta (Barra W ou Reta)','Cotovelos estáveis',3,'12')
+    ]},
+    legs: { label: 'Legs', subtitle: 'Quadríceps, Posterior & Panturrilha', exercises: [
+      mkEx('lg1','Agachamento Livre (Barra)','Boa profundidade',3,'10'),
+      mkEx('lg2','Leg Press 45°','Não travar joelhos',3,'12'),
+      mkEx('lg3','Cadeira Extensora','1s no topo',3,'12'),
+      mkEx('lg4','Mesa Flexora (Deitado)','Quadril firme',3,'12'),
+      mkEx('lg5','Panturrilha Sentado (Gêmeos)','Movimento lento',4,'15')
+    ]},
+    push_b: { label: 'Push B', subtitle: 'Peito, Ombros & Tríceps (Variação)', exercises: [
+      mkEx('pb1','Supino Reto (Halteres)','Foco em progressão',3,'10'),
+      mkEx('pb2','Crucifixo na Polia (Cross Over)','Contrair no centro',3,'12'),
+      mkEx('pb3','Elevação Lateral na Polia','Tensão contínua',3,'15'),
+      mkEx('pb4','Tríceps Francês com Corda (Polia)','Amplitude completa',3,'12')
+    ]},
+    pull_b: { label: 'Pull B', subtitle: 'Costas & Bíceps (Variação)', exercises: [
+      mkEx('lb1','Puxada Triângulo (Pegada Neutra)','Estender bem em cima',3,'12'),
+      mkEx('lb2','Remada Articulada (Máquina)','Peito apoiado',3,'12'),
+      mkEx('lb3','Pulldown na Polia (Barra ou Corda)','Braços semi-estendidos',3,'15'),
+      mkEx('lb4','Rosca Martelo (Halteres ou Corda)','Pegada neutra',3,'12')
+    ]}
+  },
+  ul4: {
+    upper_a: { label: 'Superior A', subtitle: 'Peito, Costas, Ombros & Braços', exercises: [
+      mkEx('ua1','Supino Reto (Halteres)','Controlado',3,'10'),
+      mkEx('ua2','Puxada Frontal (Pegada Aberta)','Peito aberto',3,'12'),
+      mkEx('ua3','Desenvolvimento com Halteres','Estável',3,'10'),
+      mkEx('ua4','Remada Baixa (Triângulo)','Segurar 1s',3,'12'),
+      mkEx('ua5','Rosca Direta (Barra W ou Reta)','Controlado',3,'12'),
+      mkEx('ua6','Tríceps Corda (Polia)','Abrir no final',3,'12')
+    ]},
+    lower_a: { label: 'Inferior A', subtitle: 'Foco em Quadríceps & Panturrilha', exercises: [
+      mkEx('la1','Agachamento Hack Machine','Profundo',3,'10'),
+      mkEx('la2','Leg Press 45°','Controlado',3,'12'),
+      mkEx('la3','Cadeira Extensora','Pausa no topo',3,'12'),
+      mkEx('la4','Cadeira Flexora (Sentado)','Volta controlada',3,'12'),
+      mkEx('la5','Panturrilha em Pé (Máquina)','Pausa embaixo',4,'15')
+    ]},
+    upper_b: { label: 'Superior B', subtitle: 'Variação de Tronco & Braços', exercises: [
+      mkEx('ub1','Supino Inclinado na Máquina','Controlado',3,'12'),
+      mkEx('ub2','Remada Articulada (Máquina)','Fechar escápulas',3,'12'),
+      mkEx('ub3','Elevação Lateral (Halteres)','Sem balançar',3,'15'),
+      mkEx('ub4','Face Pull (Corda na Polia)','Posterior',3,'15'),
+      mkEx('ub5','Rosca Martelo (Halteres ou Corda)','Pegada neutra',3,'12'),
+      mkEx('ub6','Tríceps Francês com Corda (Polia)','Alongamento total',3,'12')
+    ]},
+    lower_b: { label: 'Inferior B', subtitle: 'Foco em Posterior & Glúteos', exercises: [
+      mkEx('lb1','Stiff (Barra ou Halteres)','Coluna neutra',3,'10'),
+      mkEx('lb2','Mesa Flexora (Deitado)','Quadril colado',3,'12'),
+      mkEx('lb3','Agachamento Búlgaro','Descer vertical',3,'10'),
+      mkEx('lb4','Elevação Pélvica (Máquina ou Barra)','Contrair 1s no topo',3,'12'),
+      mkEx('lb5','Panturrilha Sentado (Gêmeos)','Lento',4,'15')
+    ]}
+  },
+  fb3: {
+    fb_a: { label: 'Full Body A', subtitle: 'Corpo inteiro — Base', exercises: [
+      mkEx('fa1','Agachamento Livre (Barra)','Boa amplitude',3,'10'),
+      mkEx('fa2','Supino Reto (Halteres)','Controlado',3,'10'),
+      mkEx('fa3','Puxada Frontal (Pegada Aberta)','Peito aberto',3,'12'),
+      mkEx('fa4','Elevação Lateral (Halteres)','Controlado',3,'15'),
+      mkEx('fa5','Prancha Isométrica','Core travado',3,'45s')
+    ]},
+    fb_b: { label: 'Full Body B', subtitle: 'Corpo inteiro — Variação', exercises: [
+      mkEx('fb1','Leg Press 45°','Não travar joelhos',3,'12'),
+      mkEx('fb2','Supino Inclinado na Máquina','Controlado',3,'12'),
+      mkEx('fb3','Remada Baixa (Triângulo)','Segurar 1s',3,'12'),
+      mkEx('fb4','Cadeira Flexora (Sentado)','Volta lenta',3,'12'),
+      mkEx('fb5','Rosca Martelo (Halteres ou Corda)','Pegada neutra',3,'12')
+    ]},
+    fb_c: { label: 'Full Body C', subtitle: 'Corpo inteiro — Complementar', exercises: [
+      mkEx('fc1','Stiff (Barra ou Halteres)','Coluna neutra',3,'10'),
+      mkEx('fc2','Desenvolvimento na Máquina (Articulado)','Controlado',3,'12'),
+      mkEx('fc3','Puxada Triângulo (Pegada Neutra)','Estender bem',3,'12'),
+      mkEx('fc4','Cadeira Extensora','Pausa no topo',3,'12'),
+      mkEx('fc5','Tríceps Corda (Polia)','Abrir no final',3,'12')
+    ]}
+  }
+};
+
+/* Catálogo Completo de Exercícios & Máquinas (60 itens) */
 const CATALOG = [
-  // Peito
   { group: 'Peito', equip: 'Halteres', name: 'Supino Reto (Halteres)', sets: 3, reps: '10', note: 'Escápulas retraídas, descer controlado até a linha do peito' },
   { group: 'Peito', equip: 'Barra', name: 'Supino Reto (Barra)', sets: 3, reps: '10', note: 'Pés firmes no chão, barra descendo no meio do peitoral' },
   { group: 'Peito', equip: 'Máquina', name: 'Supino Reto na Máquina (Articulado)', sets: 3, reps: '12', note: 'Ajustar banco para pegada alinhada ao centro do peito' },
@@ -603,7 +785,6 @@ const CATALOG = [
   { group: 'Peito', equip: 'Polia', name: 'Cross Over Polia Baixa (Peito Superior)', sets: 3, reps: '12', note: 'Trazer as mãos de baixo para cima fechando na altura do queixo' },
   { group: 'Peito', equip: 'Peso Corporal', name: 'Paralelas / Mergulho (Foco Peito)', sets: 3, reps: '10', note: 'Inclinar levemente o tronco à frente e controlar a descida' },
 
-  // Costas
   { group: 'Costas', equip: 'Polia', name: 'Puxada Frontal (Pegada Aberta)', sets: 3, reps: '12', note: 'Peito aberto, puxar a barra em direção ao topo do peito com os cotovelos' },
   { group: 'Costas', equip: 'Polia', name: 'Puxada Triângulo (Pegada Neutra)', sets: 3, reps: '12', note: 'Ótimo foco em latíssimo, estender bem lá em cima' },
   { group: 'Costas', equip: 'Polia', name: 'Puxada Supinada', sets: 3, reps: '12', note: 'Palmas voltadas para você, puxar mantendo cotovelos próximos ao corpo' },
@@ -615,7 +796,6 @@ const CATALOG = [
   { group: 'Costas', equip: 'Polia', name: 'Pulldown na Polia (Barra ou Corda)', sets: 3, reps: '15', note: 'Braços semi-estendidos, puxar até a coxa esmagando a dorsal' },
   { group: 'Costas', equip: 'Máquina', name: 'Graviton (Barra Fixa Assistida)', sets: 3, reps: '10', note: 'Subir o queixo acima da barra controlando a descida' },
 
-  // Pernas
   { group: 'Pernas', equip: 'Barra', name: 'Agachamento Livre (Barra)', sets: 3, reps: '10', note: 'Joelhos acompanhando a ponta dos pés, boa profundidade' },
   { group: 'Pernas', equip: 'Máquina', name: 'Agachamento Hack Machine', sets: 3, reps: '10', note: 'Costas totalmente apoiadas, descer com controle total' },
   { group: 'Pernas', equip: 'Máquina', name: 'Agachamento no Smith', sets: 3, reps: '10', note: 'Pés ligeiramente à frente da barra, foco em quadríceps' },
@@ -632,7 +812,6 @@ const CATALOG = [
   { group: 'Pernas', equip: 'Máquina', name: 'Panturrilha em Pé (Máquina)', sets: 4, reps: '15', note: 'Pausa de 1s alongando bem embaixo e 1s no topo' },
   { group: 'Pernas', equip: 'Máquina', name: 'Panturrilha Sentado (Gêmeos)', sets: 4, reps: '15', note: 'Movimento completo e lento sem quicar' },
 
-  // Ombros
   { group: 'Ombros', equip: 'Máquina', name: 'Desenvolvimento na Máquina (Articulado)', sets: 3, reps: '12', note: 'Cotovelos levemente à frente do tronco, descida controlada' },
   { group: 'Ombros', equip: 'Halteres', name: 'Desenvolvimento com Halteres', sets: 3, reps: '10', note: 'Banco levemente inclinado (~80°), empurrar sem bater os halteres' },
   { group: 'Ombros', equip: 'Halteres', name: 'Elevação Lateral (Halteres)', sets: 3, reps: '15', note: 'Subir até a linha do ombro sem balançar o tronco' },
@@ -642,7 +821,6 @@ const CATALOG = [
   { group: 'Ombros', equip: 'Máquina', name: 'Crucifixo Inverso na Máquina (Peck Deck)', sets: 3, reps: '15', note: 'Posterior de ombro, evitar fechar demais as escápulas' },
   { group: 'Ombros', equip: 'Halteres', name: 'Encolhimento de Ombros (Trapézio)', sets: 3, reps: '15', note: 'Subir os ombros reto em direção às orelhas, sem girar' },
 
-  // Bíceps
   { group: 'Bíceps', equip: 'Barra', name: 'Rosca Direta (Barra W ou Reta)', sets: 3, reps: '12', note: 'Cotovelos estáveis ao lado do corpo, sem roubar com lombar' },
   { group: 'Bíceps', equip: 'Polia', name: 'Rosca Direta na Polia Baixa', sets: 3, reps: '12', note: 'Tensão contínua em toda a amplitude' },
   { group: 'Bíceps', equip: 'Halteres', name: 'Rosca Alternada (Halteres)', sets: 3, reps: '12', note: 'Supinar o punho na subida, descida controlada' },
@@ -650,18 +828,15 @@ const CATALOG = [
   { group: 'Bíceps', equip: 'Máquina', name: 'Rosca Scott (Máquina ou Barra W)', sets: 3, reps: '12', note: 'Axilas bem apoiadas, não estender violentamente no fundo' },
   { group: 'Bíceps', equip: 'Halteres', name: 'Rosca Inclinada 45° (Banco)', sets: 3, reps: '12', note: 'Cotovelos atrás da linha do tronco para alongar a cabeça longa' },
 
-  // Tríceps
   { group: 'Tríceps', equip: 'Polia', name: 'Tríceps Pulley (Barra Reta ou V)', sets: 3, reps: '12', note: 'Cotovelos travados ao lado das costelas' },
   { group: 'Tríceps', equip: 'Polia', name: 'Tríceps Corda (Polia)', sets: 3, reps: '12', note: 'Abrir bem a corda no final da extensão' },
   { group: 'Tríceps', equip: 'Polia', name: 'Tríceps Francês com Corda (Polia)', sets: 3, reps: '12', note: 'De costas para a polia, alongamento máximo da cabeça longa' },
   { group: 'Tríceps', equip: 'Barra', name: 'Tríceps Testa (Barra W ou Halteres)', sets: 3, reps: '12', note: 'Descer atrás da cabeça mantendo cotovelos apontados para cima' },
   { group: 'Tríceps', equip: 'Máquina', name: 'Tríceps Mergulho na Máquina', sets: 3, reps: '12', note: 'Tronco ereto para focar no tríceps' },
 
-  // Antebraço
   { group: 'Antebraço', equip: 'Barra', name: 'Rosca Inversa (Antebraço)', sets: 3, reps: '12', note: 'Pegada pronada, punhos firmes e alinhados' },
   { group: 'Antebraço', equip: 'Halteres', name: 'Flexão de Punho (Banco)', sets: 3, reps: '15', note: 'Antebraços apoiados no banco, subir e descer os punhos' },
 
-  // Abdômen
   { group: 'Abdômen', equip: 'Polia', name: 'Abdominal Supra na Polia (Corda)', sets: 3, reps: '15', note: 'Enrolar a coluna flexionando o abdômen, não o quadril' },
   { group: 'Abdômen', equip: 'Máquina', name: 'Abdominal na Máquina', sets: 3, reps: '15', note: 'Soltar o ar na contração e controlar a volta' },
   { group: 'Abdômen', equip: 'Peso Corporal', name: 'Elevação de Pernas (Paralela/Barra)', sets: 3, reps: '12', note: 'Enrolar a pelve para cima no final, sem balançar' },
@@ -673,25 +848,39 @@ function withDefaults(o){
   const base = clone(DEFAULT_STATE);
   if(!o || typeof o !== 'object') return base;
   const merged = Object.assign(base, o);
-  merged.goals = Object.assign({ kcal: 2100, prot: 155, water: 3000 }, o.goals || {});
+  merged.profile = Object.assign({ name: '', height: '', restDays: [] }, o.profile || {});
+  if(!Array.isArray(merged.profile.restDays)) merged.profile.restDays = [];
+  merged.goals = Object.assign({ kcal: 2000, prot: 120, water: 2500 }, o.goals || {});
   if(typeof merged.showVideos !== 'boolean') merged.showVideos = true;
+  if(!merged.workouts || typeof merged.workouts !== 'object') merged.workouts = {};
+  if(!Array.isArray(merged.mobilityItems)) merged.mobilityItems = [];
+  if(!merged.mobilityByDate) merged.mobilityByDate = {};
+  if(!merged.mealsByDate) merged.mealsByDate = {};
   if(!merged.waterByDate) merged.waterByDate = {};
   if(!merged.creatineByDate) merged.creatineByDate = {};
   if(!merged.workoutLogByDate) merged.workoutLogByDate = {};
   if(!merged.exercisePRs) merged.exercisePRs = {};
+  if(!Array.isArray(merged.weights)) merged.weights = [];
+  const wKeys = Object.keys(merged.workouts);
+  if(wKeys.length && !merged.workouts[merged.activeWorkoutId]) merged.activeWorkoutId = wKeys[0];
+  if(!wKeys.length) merged.activeWorkoutId = '';
   return merged;
 }
 
 let state;
-try{ state = withDefaults(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); }
-catch(e){ state = clone(DEFAULT_STATE); }
+try{
+  const raw = localStorage.getItem(STORAGE_KEY);
+  state = raw ? withDefaults(JSON.parse(raw)) : clone(DEFAULT_STATE);
+}catch(e){ state = clone(DEFAULT_STATE); }
 
-let today = day(), mealDate = today, query = '', editing = null, toastT;
-let catGroup = 'Todos', catQuery = '', activeGramPreset = null;
-const openVideos = new Set(); // chave `${wId}::${ex.id}`
+let today = day(), mealDate = today, query = '', editing = null, editingDayId = null, toastT;
+let catGroup = 'Todos', catQuery = '', activeGramPreset = null, tempRestDays = [];
+const openVideos = new Set();
 let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), calSelectedDate = today;
 
-/* Inicializa PRs a partir de séries já marcadas (compatibilidade com v1) */
+const getPresets = () => (Array.isArray(state.mealPresets) && state.mealPresets.length) ? state.mealPresets : DEFAULT_MEAL_PRESETS;
+const getRestDays = () => Array.isArray(state.profile?.restDays) ? state.profile.restDays : [];
+
 function seedPRs(){
   let changed = false;
   Object.values(state.workouts).forEach(w=>{
@@ -717,7 +906,7 @@ function toast(msg){
   e.textContent=msg;
   e.classList.add('on');
   clearTimeout(toastT);
-  toastT=setTimeout(()=>e.classList.remove('on'),2300);
+  toastT=setTimeout(()=>e.classList.remove('on'),2400);
 }
 function save(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -733,18 +922,23 @@ function theme(){
   const dark = state.theme !== 'light';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('themeBtn').textContent = dark ? '☀️' : '🌙';
-  $('themeBtn').title = dark ? 'Mudar para tema claro' : 'Mudar para tema escuro';
+  $('themeBtn').title = dark ? 'Tema claro' : 'Tema escuro';
   document.querySelector('[name=theme-color]').content = dark ? '#101418' : '#e9edf1';
 }
 function videoToggleUI(){
   const on = state.showVideos !== false;
   const b = $('vidToggleBtn');
-  b.textContent = on ? '🎬 Vídeos' : '🎬 Off';
+  b.textContent = on ? '🎬' : '🎬×';
+  b.title = on ? 'Vídeos ativados (toque para ocultar)' : 'Vídeos ocultos (toque para ativar)';
   b.classList.toggle('pill-on', on);
   b.setAttribute('aria-pressed', on);
 }
+function headerUI(){
+  const n = state.profile?.name?.trim();
+  $('appTitle').textContent = n ? `Guia · ${n}` : 'Guia do Aventureiro';
+  $('today').textContent = `${DOW_SHORT[new Date().getDay()]}, ${br(day())}`;
+}
 
-/* Extrator de ID do YouTube (watch, youtu.be, shorts, embed ou ID puro) */
 function extractYTId(url){
   const s = String(url||'').trim();
   if(!s) return '';
@@ -754,11 +948,13 @@ function extractYTId(url){
 }
 
 /* ================= TREINO + PR + VÍDEOS ================= */
-const cur=()=>state.workouts[state.activeWorkoutId]||Object.values(state.workouts)[0];
+const workoutKeys = () => Object.keys(state.workouts);
+const cur = () => state.workouts[state.activeWorkoutId] || state.workouts[workoutKeys()[0]] || null;
 
 function syncTodayWorkoutLog(){
-  const wId = state.activeWorkoutId;
   const w = cur();
+  if(!w) return;
+  const wId = state.activeWorkoutId;
   const s = w.exercises.flatMap(e=>e.sets);
   const doneSets = s.filter(x=>x.done).length;
   const d = day();
@@ -770,7 +966,9 @@ function syncTodayWorkoutLog(){
 }
 
 function progress(){
-  const s = cur().exercises.flatMap(e=>e.sets);
+  const w = cur();
+  if(!w) return;
+  const s = w.exercises.flatMap(e=>e.sets);
   $('prog').textContent = `${s.filter(x=>x.done).length}/${s.length} séries`;
   $('seg').innerHTML = s.map(x=>`<i class="${x.done?'on':''}"></i>`).join('');
 }
@@ -792,8 +990,7 @@ function checkExercisePR(ex, s, announce){
 function renderVideoBlock(w, ex, i){
   if(!state.showVideos) return '';
   const vKey = `${w}::${ex.id||i}`;
-  const isOpen = openVideos.has(vKey);
-  if(!isOpen) return '';
+  if(!openVideos.has(vKey)) return '';
   const ytId = extractYTId(ex.video);
   const ytSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent('como fazer ' + ex.name + ' execucao correta')}`;
   return `<div class="vid-panel">
@@ -860,26 +1057,51 @@ function card(w, ex, i){
 }
 
 function exercises(){
+  const keys = workoutKeys();
+  if(!keys.length){ $('exList').innerHTML = ''; return; }
   const q = norm(query.trim());
-  const ids = q ? Object.keys(state.workouts) : [state.activeWorkoutId in state.workouts ? state.activeWorkoutId : Object.keys(state.workouts)[0]];
-  $('exList').innerHTML = ids.flatMap(w => state.workouts[w].exercises.map((ex,i) => !q || norm(ex.name + ' ' + (ex.note||'')).includes(q) ? card(w,ex,i) : '')).join('')
-    || `<p class="card mut">${q ? 'Nenhum exercício encontrado. Tente outro nome.' : 'Nenhum exercício neste dia. Use o Catálogo ou adicione abaixo.'}</p>`;
+  const ids = q ? keys : [state.activeWorkoutId in state.workouts ? state.activeWorkoutId : keys[0]];
+  $('exList').innerHTML = ids.flatMap(w => (state.workouts[w].exercises||[]).map((ex,i) => !q || norm(ex.name + ' ' + (ex.note||'')).includes(q) ? card(w,ex,i) : '')).join('')
+    || `<p class="card mut">${q ? 'Nenhum exercício encontrado. Tente outro nome.' : 'Nenhum exercício neste dia ainda. Adicione pelo Catálogo ou crie abaixo.'}</p>`;
 }
 
 function workout(){
-  $('days').innerHTML = Object.entries(state.workouts).map(([id,w])=>`<button class="sm${id===state.activeWorkoutId?' pri':''}" data-a="day" data-w="${esc(id)}">${esc(w.label)}</button>`).join('');
-  $('wTitle').textContent = cur().label;
-  $('wSub').textContent = cur().subtitle;
-  progress();
-  exercises();
+  const keys = workoutKeys();
+  const hasAny = keys.length > 0;
+  $('emptyWelcome').classList.toggle('hidden', hasAny);
+  $('workoutArea').classList.toggle('hidden', !hasAny);
+
+  if(hasAny){
+    if(!state.workouts[state.activeWorkoutId]) state.activeWorkoutId = keys[0];
+    $('days').innerHTML = Object.entries(state.workouts).map(([id,w])=>`<button class="sm${id===state.activeWorkoutId?' pri':''}" data-a="day" data-w="${esc(id)}">${esc(w.label)}</button>`).join('')
+      + `<button class="sm" data-a="openNewDay" aria-label="Novo dia de treino">+ Dia</button>`;
+    const c = cur();
+    $('wTitle').textContent = c.label;
+    $('wSub').textContent = c.subtitle || 'Toque no lápis para adicionar descrição';
+    progress();
+    exercises();
+  }
   mobility();
   renderCalendar();
 }
 
 function mobility(){
+  const items = state.mobilityItems || [];
   const m = state.mobilityByDate[day()] || {};
-  $('mob').innerHTML = MOBILITY_ITEMS.map(x=>`<button class="item${m[x.id]?' done':''}" data-a="mob" data-id="${x.id}" aria-pressed="${!!m[x.id]}"><span>${x.title}<br><small>${x.sub}</small></span><b>${m[x.id]?'✓':'○'}</b></button>`).join('');
-  $('mobN').textContent = `${MOBILITY_ITEMS.filter(x=>m[x.id]).length}/${MOBILITY_ITEMS.length}`;
+  if(!items.length){
+    $('mob').innerHTML = '<small>Nenhum item de mobilidade configurado ainda.</small>';
+    $('mobN').textContent = '0/0';
+  }else{
+    $('mob').innerHTML = items.map((x,idx)=>`<div class="row" style="gap:6px">
+      <button class="item${m[x.id]?' done':''}" data-a="mob" data-id="${esc(x.id)}" aria-pressed="${!!m[x.id]}"><span>${esc(x.title)}<br><small>${esc(x.sub||'')}</small></span><b>${m[x.id]?'✓':'○'}</b></button>
+      <button class="x" data-a="rmMobItem" data-i="${idx}" aria-label="Remover item">✕</button>
+    </div>`).join('');
+    $('mobN').textContent = `${items.filter(x=>m[x.id]).length}/${items.length}`;
+  }
+  const rd = getRestDays();
+  $('restDayNote').textContent = rd.length
+    ? `Descanso planejado: ${rd.map(i=>DOW_FULL[i]).join(', ')}.`
+    : 'Nenhum dia fixo de descanso definido (configure em ⚙).';
 }
 
 /* ================= CALENDÁRIO DE CONSTÂNCIA (STREAK) ================= */
@@ -889,17 +1111,17 @@ function isTrained(dateStr){
 }
 function calcStreak(){
   let count = 0;
+  const rd = new Set(getRestDays());
   const d = new Date();
   d.setHours(12,0,0,0);
-  // Se hoje ainda não treinou (ex: de manhã), começa a checar de ontem sem zerar o streak
   if(!isTrained(day(d))) d.setDate(d.getDate() - 1);
   for(let guard=0; guard<400; guard++){
     const iso = day(d);
-    const dow = d.getDay(); // 0=Dom, 6=Sáb
+    const dow = d.getDay();
     if(isTrained(iso)){
       count++;
-    }else if(dow === 6 || dow === 0){
-      // Sábado = descanso planejado; Domingo = descanso opcional (não quebra sequência Seg-Sex)
+    }else if(rd.has(dow)){
+      // Dia de descanso planejado pelo usuário não quebra a sequência
     }else{
       break;
     }
@@ -914,8 +1136,8 @@ function renderCalendar(){
   const firstDow = new Date(calYear, calMonth, 1).getDay();
   const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
   const todayStr = day();
-  let html = '';
-  let monthTrained = 0;
+  const rd = new Set(getRestDays());
+  let html = '', monthTrained = 0;
 
   for(let i=0; i<firstDow; i++) html += `<span class="cal-cell empty"></span>`;
   for(let d=1; d<=totalDays; d++){
@@ -925,7 +1147,7 @@ function renderCalendar(){
     if(tr) monthTrained++;
     const cls = ['cal-cell'];
     if(tr) cls.push('trained');
-    else if(dow === 6) cls.push('sat');
+    else if(rd.has(dow)) cls.push('rest');
     if(iso === todayStr) cls.push('today');
     if(iso === calSelectedDate) cls.push('sel');
     html += `<button class="${cls.join(' ')}" data-a="calDay" data-id="${iso}" aria-label="${br(iso)}">${d}</button>`;
@@ -933,19 +1155,20 @@ function renderCalendar(){
   $('calGrid').innerHTML = html;
 
   const st = calcStreak();
-  $('streakNum').textContent = `${st} ${st===1?'dia':'dias'} 🔥`;
+  $('streakNum').textContent = `${st} ${st===1?'dia':'dias'}${st>0?' 🔥':''}`;
   $('monthCount').textContent = `${monthTrained} ${monthTrained===1?'treino':'treinos'}`;
-  $('streakSub').textContent = st > 0 ? 'Sábado conta como descanso planejado' : 'Marque séries para iniciar sua sequência';
+  $('streakSub').textContent = rd.size
+    ? `Descanso planejado: ${[...rd].sort().map(i=>DOW_SHORT[i]).join(', ')}`
+    : 'Toque em qualquer dia para marcar ou revisar';
 
-  // Detalhe do dia selecionado
   const sel = calSelectedDate || todayStr;
   const selDateObj = new Date(sel + 'T12:00:00');
   const log = state.workoutLogByDate[sel];
   let info = `${br(sel)}: `;
   if(log && (log.doneSets > 0 || log.manual)){
-    info += log.manual ? 'Treino concluído (manual)' : `${log.label} (${log.doneSets}/${log.totalSets} séries)`;
-  }else if(selDateObj.getDay() === 6){
-    info += 'Sábado — Descanso planejado';
+    info += log.manual ? (log.label || 'Treino concluído') : `${log.label} (${log.doneSets}/${log.totalSets} séries)`;
+  }else if(rd.has(selDateObj.getDay())){
+    info += `${DOW_FULL[selDateObj.getDay()]} — Descanso planejado`;
   }else{
     info += 'Sem treino registrado';
   }
@@ -956,12 +1179,17 @@ function renderCalendar(){
 /* ================= CATÁLOGO DE MÁQUINAS ================= */
 function renderCatalog(){
   const sel = $('catTargetDay');
-  const prevVal = sel.value || state.activeWorkoutId;
-  sel.innerHTML = Object.entries(state.workouts).map(([id,w])=>`<option value="${esc(id)}"${id===prevVal?' selected':''}>${esc(w.label)}</option>`).join('');
+  const keys = workoutKeys();
+  if(!keys.length){
+    sel.innerHTML = '<option value="__auto__">Treino A (será criado automaticamente)</option>';
+  }else{
+    const prevVal = (sel.value && state.workouts[sel.value]) ? sel.value : state.activeWorkoutId;
+    sel.innerHTML = Object.entries(state.workouts).map(([id,w])=>`<option value="${esc(id)}"${id===prevVal?' selected':''}>${esc(w.label)}</option>`).join('');
+  }
 
   $('catGroups').innerHTML = CAT_GROUPS.map(g=>`<button class="sm${g===catGroup?' pri':''}" data-a="catGrp" data-id="${esc(g)}">${esc(g)}</button>`).join('');
 
-  const targetId = sel.value || state.activeWorkoutId;
+  const targetId = sel.value;
   const existingNames = new Set((state.workouts[targetId]?.exercises||[]).map(e=>norm(e.name)));
   const q = norm(catQuery);
 
@@ -992,6 +1220,11 @@ function renderCatalog(){
 /* ================= REFEIÇÕES + BALANÇA + ÁGUA/CREATINA ================= */
 const totals=d=>(state.mealsByDate[d]||[]).reduce((t,m)=>{for(const k in t)t[k]+=Number(m[k])||0;return t},{kcal:0,prot:0,carb:0,fat:0});
 
+function renderPresets(){
+  const presets = getPresets();
+  $('presets').innerHTML = presets.map((p,i)=>`<button class="sm" data-a="quick" data-i="${i}">+ ${esc(p.name)}</button>`).join('');
+}
+
 function meals(){
   const list = state.mealsByDate[mealDate] || [];
   const t = totals(mealDate);
@@ -1010,11 +1243,10 @@ function meals(){
   $('bP').style.width = Math.min(100, t.prot / Math.max(1, g.prot) * 100) + '%';
   $('cK').value = g.kcal;
   $('cP').value = g.prot;
-  $('cW').value = g.water || 3000;
+  $('cW').value = g.water || 2500;
 
-  // Água & Creatina
   const wMl = Number(state.waterByDate[mealDate] || 0);
-  const wGoal = Number(g.water || 3000);
+  const wGoal = Number(g.water || 2500);
   $('waterLbl').textContent = `${wMl} / ${wGoal} ml (${Math.min(100, Math.round(wMl/Math.max(1,wGoal)*100))}%)`;
   $('bWater').style.width = Math.min(100, wMl / Math.max(1, wGoal) * 100) + '%';
 
@@ -1042,7 +1274,7 @@ function openGramModal(preset){
   $('gInputLbl').firstChild.textContent = `Quantidade (${preset.unit})`;
   $('gQty').value = preset.baseQty;
   $('gQty').step = preset.unit === 'porção' ? '0.5' : '1';
-  $('gQuickBtns').innerHTML = (preset.quick||[]).map(q=>`<button type="button" class="sm" data-a="setGram" data-i="${q}">${q}${preset.unit==='porção'?'×':preset.unit}</button>`).join('');
+  $('gQuickBtns').innerHTML = (preset.quick||[preset.baseQty]).map(q=>`<button type="button" class="sm" data-a="setGram" data-i="${q}">${q}${preset.unit==='porção'?'×':preset.unit}</button>`).join('');
   updateGramPreview();
   $('dGram').showModal();
   setTimeout(()=>$('gQty').select(), 60);
@@ -1079,6 +1311,8 @@ const sortedW=()=>[...state.weights].sort((a,b)=>a.date.localeCompare(b.date));
 const kgf=k=>(+k).toFixed(1);
 
 function weight(){
+  const h = state.profile?.height?.trim();
+  $('heightBadge').textContent = h ? `📏 ${h}` : '+ Altura';
   const d = sortedW(), last = d[d.length-1];
   $('wDate').value = day();
   if(last){
@@ -1092,12 +1326,12 @@ function weight(){
   }
   chart(d);
   $('wList').innerHTML = [...d].reverse().map(w=>`<div class="item"><span><b>${kgf(w.kg)} kg</b><br><small>${br(w.date)}</small></span><button class="x" data-a="rmW" data-id="${esc(w.date)}" aria-label="Remover">✕</button></div>`).join('')
-    || '<p class="mut">Sem registros.</p>';
+    || '<p class="mut">Sem registros de peso ainda.</p>';
 }
 
 function chart(d){
   $('tip').textContent = d.length ? 'Toque em um ponto para ver detalhes' : '';
-  if(!d.length){ $('chart').innerHTML = '<p class="mut">Registre seu peso para visualizar o gráfico.</p>'; return; }
+  if(!d.length){ $('chart').innerHTML = '<p class="mut" style="text-align:center;padding:18px 0">Registre seu peso para visualizar o gráfico.</p>'; return; }
   const v = d.map(x=>+x.kg), lo = Math.min(...v) - 1, hi = Math.max(...v) + 1;
   const X = i => d.length===1 ? 211 : 38 + i * 346 / (d.length - 1);
   const Y = k => 139 - (k - lo) / (hi - lo) * 123;
@@ -1114,41 +1348,51 @@ function chart(d){
   $('chart').innerHTML = `<svg viewBox="0 0 400 165" aria-label="Gráfico de peso">${s}</svg>`;
 }
 
-/* ================= SINCRONIZAR (EXPORTAR + IMPORTAR DO GEMINI) ================= */
+/* ================= SINCRONIZAR (EXPORTAR + IMPORTAR COMPLETO DO GEMINI) ================= */
 function report(){
   const w = cur(), ms = state.mealsByDate[mealDate] || [], t = totals(mealDate);
+  const mobItems = state.mobilityItems || [];
   const mob = state.mobilityByDate[mealDate] || {}, last = sortedW().pop();
-  const done = MOBILITY_ITEMS.filter(m=>mob[m.id]).map(m=>m.title);
+  const done = mobItems.filter(m=>mob[m.id]).map(m=>m.title);
   const wMl = Number(state.waterByDate[mealDate] || 0);
   const crea = !!state.creatineByDate[mealDate];
+  const pName = state.profile?.name?.trim();
+  const pHeight = state.profile?.height?.trim();
 
   const lines = [
-    `GUIA DO AVENTUREIRO — RESUMO (${br(mealDate)})`,
-    '----------------------------------------',
-    `TREINO (${state.activeWorkoutId}): ${w.label}`,
-    ...w.exercises.map((e,i)=>{
+    `GUIA DO AVENTUREIRO${pName?' ('+pName+')':''} — RESUMO (${br(mealDate)})`,
+    '----------------------------------------'
+  ];
+
+  if(w){
+    lines.push(`TREINO (${state.activeWorkoutId}): ${w.label}`);
+    w.exercises.forEach((e,i)=>{
       const pr = state.exercisePRs[norm(e.name)];
-      return `${i+1}. ${e.name}${pr?' [PR '+num(pr.maxKg)+'kg]':''}: ${e.sets.map((s,j)=>`S${j+1}: ${s.kg||'-'}kgx${s.reps||'-'}${s.done?'✓':''}`).join(' | ')}`;
-    }),
-    '',
-    `CONSTÂNCIA: ${calcStreak()} dias de streak`,
-    `MOBILIDADE (${done.length}/${MOBILITY_ITEMS.length}): ${done.join(', ')||'Pendente'}`,
+      lines.push(`${i+1}. ${e.name}${pr?' [PR '+num(pr.maxKg)+'kg]':''}: ${e.sets.map((s,j)=>`S${j+1}: ${s.kg||'-'}kgx${s.reps||'-'}${s.done?'✓':''}`).join(' | ')}`);
+    });
+  }else{
+    lines.push('TREINO: Nenhum treino cadastrado ainda');
+  }
+
+  lines.push('', `CONSTÂNCIA: ${calcStreak()} dias de streak`);
+  if(mobItems.length) lines.push(`MOBILIDADE (${done.length}/${mobItems.length}): ${done.join(', ')||'Pendente'}`);
+  lines.push(
     '',
     `NUTRIÇÃO (${br(mealDate)}):`,
     `Total: ${Math.round(t.kcal)} / ${state.goals.kcal} kcal | ${num(t.prot)} / ${state.goals.prot}g prot`,
     `Carb: ${num(t.carb)}g | Gord: ${num(t.fat)}g`,
-    `Água: ${wMl} / ${state.goals.water||3000} ml | Creatina: ${crea?'OK':'Pendente'}`,
+    `Água: ${wMl} / ${state.goals.water||2500} ml | Creatina: ${crea?'OK':'Pendente'}`,
     ...(ms.length ? ms.map(m=>`- ${m.name} (${m.kcal} kcal, ${m.prot}g P)`) : ['- Nenhuma refeição lançada']),
     '',
-    `PESO ATUAL: ${last ? `${kgf(last.kg)} kg (${br(last.date)})` : 'Sem registro'}`
-  ];
+    `PESO ATUAL: ${last ? `${kgf(last.kg)} kg (${br(last.date)})` : 'Sem registro'}${pHeight?' · Altura: '+pHeight:''}`
+  );
 
   if($('incPrompt') && $('incPrompt').checked){
     lines.push(
       '',
       '---',
-      'INSTRUÇÃO P/ GEMINI: Se eu pedir para lançar ou ajustar algo no app, responda com um bloco JSON usando apenas os campos necessários:',
-      '{"date":"'+mealDate+'","meals":[{"name":"...","kcal":0,"prot":0,"carb":0,"fat":0}],"waterAdd":0,"creatine":true,"weight":89.5,"goals":{"kcal":2100,"prot":155,"water":3000},"exercises":[{"workout":"'+state.activeWorkoutId+'","name":"...","note":"...","video":"","sets":[{"kg":"10","reps":"12"}]}]}'
+      'INSTRUÇÃO P/ GEMINI: Para atualizar ou importar dados no app (parcial ou completo), responda com um bloco JSON contendo apenas os campos desejados:',
+      '{"date":"'+mealDate+'","profile":{"name":"","height":"","restDays":[6]},"goals":{"kcal":2000,"prot":120,"water":2500},"meals":[{"name":"...","kcal":0,"prot":0,"carb":0,"fat":0}],"waterAdd":0,"creatine":true,"weights":[{"date":"'+mealDate+'","kg":75.0}],"workouts":{"id_dia":{"label":"Treino A","subtitle":"...","exercises":[{"name":"...","note":"...","sets":[{"kg":"","reps":"12","done":false}]}]}},"exercises":[{"workout":"'+(state.activeWorkoutId||'treino_a')+'","name":"...","note":"...","sets":[{"kg":"10","reps":"12"}]}],"workoutLogByDate":{"'+mealDate+'":{"workoutId":"...","label":"...","doneSets":15,"totalSets":15}}}'
     );
   }
   $('report').value = lines.join('\n');
@@ -1163,56 +1407,34 @@ function parseGeminiJSON(raw){
   return JSON.parse(s);
 }
 
-function applyGeminiPayload(){
-  const raw = $('geminiIn').value.trim();
-  if(!raw) return toast('Cole o JSON do Gemini primeiro');
-  let p;
-  try{ p = parseGeminiJSON(raw); }
-  catch(e){ return toast('JSON inválido — copie o bloco completo do Gemini'); }
+function normalizeExercises(arr){
+  return (arr||[]).filter(e=>e && e.name).map((e,idx)=>({
+    id: e.id || ('ex_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random()*999)),
+    name: String(e.name),
+    note: String(e.note || ''),
+    video: String(e.video || ''),
+    prevSets: Array.isArray(e.prevSets) ? e.prevSets : undefined,
+    sets: (Array.isArray(e.sets) && e.sets.length)
+      ? e.sets.map(s=>({ kg: String(s.kg??''), reps: String(s.reps??'12'), done: !!s.done }))
+      : [{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false},{kg:'',reps:'12',done:false}]
+  }));
+}
 
+function applyPayloadObject(p){
   const targetDate = (typeof p.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.date)) ? p.date : mealDate;
   const changes = [];
 
-  if(Array.isArray(p.meals) && p.meals.length){
-    state.mealsByDate[targetDate] ||= [];
-    p.meals.forEach(m=>{
-      if(!m || !m.name) return;
-      state.mealsByDate[targetDate].push({
-        id: Date.now() + Math.random(),
-        name: String(m.name),
-        kcal: Number(m.kcal)||0,
-        prot: Number(m.prot)||0,
-        carb: Number(m.carb)||0,
-        fat: Number(m.fat)||0
-      });
-    });
-    changes.push(`+${p.meals.length} refeição(ões)`);
+  // 1. Preferências & Perfil
+  if(p.profile && typeof p.profile === 'object'){
+    if(p.profile.name !== undefined) state.profile.name = String(p.profile.name);
+    if(p.profile.height !== undefined) state.profile.height = String(p.profile.height);
+    if(Array.isArray(p.profile.restDays)) state.profile.restDays = p.profile.restDays.map(Number).filter(n=>n>=0 && n<=6);
+    changes.push('perfil');
   }
+  if(p.theme === 'dark' || p.theme === 'light'){ state.theme = p.theme; changes.push('tema'); }
+  if(typeof p.showVideos === 'boolean'){ state.showVideos = p.showVideos; }
 
-  if(typeof p.waterAdd === 'number' && p.waterAdd !== 0){
-    state.waterByDate[targetDate] = Math.max(0, Number(state.waterByDate[targetDate]||0) + p.waterAdd);
-    changes.push(`${p.waterAdd>0?'+':''}${p.waterAdd}ml água`);
-  }else if(typeof p.water === 'number'){
-    state.waterByDate[targetDate] = Math.max(0, p.water);
-    changes.push(`água ${p.water}ml`);
-  }
-
-  if(typeof p.creatine === 'boolean'){
-    state.creatineByDate[targetDate] = p.creatine;
-    changes.push(p.creatine ? 'creatina ✓' : 'creatina desmarcada');
-  }
-
-  if(p.weight !== undefined && p.weight !== null){
-    const wDate = (typeof p.weight === 'object' && p.weight.date) ? p.weight.date : targetDate;
-    const wKg = typeof p.weight === 'object' ? parseFloat(p.weight.kg) : parseFloat(p.weight);
-    if(wKg >= 30 && wKg <= 250){
-      const existing = state.weights.find(x=>x.date === wDate);
-      if(existing) existing.kg = wKg;
-      else state.weights.push({ date: wDate, kg: wKg });
-      changes.push(`peso ${kgf(wKg)}kg`);
-    }
-  }
-
+  // 2. Metas
   if(p.goals && typeof p.goals === 'object'){
     if(p.goals.kcal) state.goals.kcal = parseInt(p.goals.kcal, 10) || state.goals.kcal;
     if(p.goals.prot) state.goals.prot = parseInt(p.goals.prot, 10) || state.goals.prot;
@@ -1220,17 +1442,37 @@ function applyGeminiPayload(){
     changes.push('metas');
   }
 
-  if(Array.isArray(p.mobility) && p.mobility.length){
-    state.mobilityByDate[targetDate] ||= {};
-    p.mobility.forEach(id=>{ state.mobilityByDate[targetDate][id] = true; });
-    changes.push('mobilidade');
+  // 3. Treinos completos (objeto workouts: { id: { label, subtitle, exercises } })
+  if(p.workouts && typeof p.workouts === 'object' && !Array.isArray(p.workouts)){
+    if(p.replaceWorkouts) state.workouts = {};
+    let wCount = 0;
+    Object.entries(p.workouts).forEach(([wId, wObj])=>{
+      if(!wObj || typeof wObj !== 'object') return;
+      state.workouts[wId] = {
+        label: String(wObj.label || wId),
+        subtitle: String(wObj.subtitle || ''),
+        exercises: normalizeExercises(wObj.exercises)
+      };
+      wCount++;
+    });
+    if(wCount){
+      if(p.activeWorkoutId && state.workouts[p.activeWorkoutId]) state.activeWorkoutId = p.activeWorkoutId;
+      else if(!state.activeWorkoutId || !state.workouts[state.activeWorkoutId]) state.activeWorkoutId = Object.keys(state.workouts)[0];
+      changes.push(`${wCount} treino(s)`);
+    }
   }
 
+  // 4. Exercícios individuais (incremental)
   if(Array.isArray(p.exercises) && p.exercises.length){
     let exCount = 0;
     p.exercises.forEach(item=>{
       if(!item || !item.name) return;
-      const wId = (item.workout && state.workouts[item.workout]) ? item.workout : state.activeWorkoutId;
+      let wId = (item.workout && state.workouts[item.workout]) ? item.workout : state.activeWorkoutId;
+      if(!wId || !state.workouts[wId]){
+        wId = item.workout || 'treino_a';
+        state.workouts[wId] = { label: item.workoutLabel || 'Treino A', subtitle: '', exercises: [] };
+        state.activeWorkoutId = wId;
+      }
       const list = state.workouts[wId].exercises;
       const found = list.find(e => norm(e.name) === norm(item.name));
       const cleanSets = Array.isArray(item.sets) && item.sets.length
@@ -1254,17 +1496,174 @@ function applyGeminiPayload(){
     if(exCount) changes.push(`${exCount} exercício(s)`);
   }
 
+  // 5. Mobilidade (lista de itens e histórico)
+  if(Array.isArray(p.mobilityItems)){
+    state.mobilityItems = p.mobilityItems.filter(x=>x && x.title).map((x,i)=>({
+      id: x.id || ('mob_' + i + '_' + Date.now()),
+      title: String(x.title),
+      sub: String(x.sub || '')
+    }));
+    changes.push('mobilidade');
+  }
+  if(p.mobilityByDate && typeof p.mobilityByDate === 'object'){
+    Object.entries(p.mobilityByDate).forEach(([dt, map])=>{
+      state.mobilityByDate[dt] = Object.assign(state.mobilityByDate[dt]||{}, map);
+    });
+  }
+  if(Array.isArray(p.mobility) && p.mobility.length){
+    state.mobilityByDate[targetDate] ||= {};
+    p.mobility.forEach(id=>{ state.mobilityByDate[targetDate][id] = true; });
+    changes.push('check mobilidade');
+  }
+
+  // 6. Atalhos de refeição personalizados
+  if(Array.isArray(p.mealPresets) && p.mealPresets.length){
+    state.mealPresets = p.mealPresets;
+    changes.push('atalhos de dieta');
+  }
+
+  // 7. Refeições (dia único e histórico por data)
+  if(p.mealsByDate && typeof p.mealsByDate === 'object'){
+    let mTotal = 0;
+    Object.entries(p.mealsByDate).forEach(([dt, arr])=>{
+      if(!Array.isArray(arr)) return;
+      state.mealsByDate[dt] ||= [];
+      arr.forEach(m=>{
+        if(!m || !m.name) return;
+        state.mealsByDate[dt].push({ id: Date.now()+Math.random(), name:String(m.name), kcal:Number(m.kcal)||0, prot:Number(m.prot)||0, carb:Number(m.carb)||0, fat:Number(m.fat)||0 });
+        mTotal++;
+      });
+    });
+    if(mTotal) changes.push(`+${mTotal} refeição(ões)`);
+  }
+  if(Array.isArray(p.meals) && p.meals.length){
+    state.mealsByDate[targetDate] ||= [];
+    p.meals.forEach(m=>{
+      if(!m || !m.name) return;
+      state.mealsByDate[targetDate].push({ id: Date.now()+Math.random(), name:String(m.name), kcal:Number(m.kcal)||0, prot:Number(m.prot)||0, carb:Number(m.carb)||0, fat:Number(m.fat)||0 });
+    });
+    changes.push(`+${p.meals.length} refeição(ões)`);
+  }
+
+  // 8. Água & Creatina (dia único e histórico)
+  if(p.waterByDate && typeof p.waterByDate === 'object'){
+    Object.assign(state.waterByDate, p.waterByDate);
+    changes.push('histórico água');
+  }
+  if(typeof p.waterAdd === 'number' && p.waterAdd !== 0){
+    state.waterByDate[targetDate] = Math.max(0, Number(state.waterByDate[targetDate]||0) + p.waterAdd);
+    changes.push(`${p.waterAdd>0?'+':''}${p.waterAdd}ml água`);
+  }else if(typeof p.water === 'number'){
+    state.waterByDate[targetDate] = Math.max(0, p.water);
+    changes.push(`água ${p.water}ml`);
+  }
+  if(p.creatineByDate && typeof p.creatineByDate === 'object'){
+    Object.assign(state.creatineByDate, p.creatineByDate);
+  }
+  if(typeof p.creatine === 'boolean'){
+    state.creatineByDate[targetDate] = p.creatine;
+    changes.push(p.creatine ? 'creatina ✓' : 'creatina desmarcada');
+  }
+
+  // 9. Pesos (array histórico ou peso único)
+  if(Array.isArray(p.weights) && p.weights.length){
+    let wAdded = 0;
+    p.weights.forEach(item=>{
+      if(!item || !item.date) return;
+      const wKg = parseFloat(item.kg);
+      if(!wKg || wKg < 30 || wKg > 250) return;
+      const ex = state.weights.find(x=>x.date === item.date);
+      if(ex) ex.kg = wKg; else state.weights.push({ date: item.date, kg: wKg });
+      wAdded++;
+    });
+    if(wAdded) changes.push(`${wAdded} peso(s)`);
+  }
+  if(p.weight !== undefined && p.weight !== null){
+    const wDate = (typeof p.weight === 'object' && p.weight.date) ? p.weight.date : targetDate;
+    const wKg = typeof p.weight === 'object' ? parseFloat(p.weight.kg) : parseFloat(p.weight);
+    if(wKg >= 30 && wKg <= 250){
+      const ex = state.weights.find(x=>x.date === wDate);
+      if(ex) ex.kg = wKg; else state.weights.push({ date: wDate, kg: wKg });
+      changes.push(`peso ${kgf(wKg)}kg`);
+    }
+  }
+
+  // 10. Histórico de dias treinados (Calendário / Streak)
+  if(p.workoutLogByDate && typeof p.workoutLogByDate === 'object'){
+    Object.assign(state.workoutLogByDate, p.workoutLogByDate);
+    changes.push('histórico de treinos');
+  }
+  if(Array.isArray(p.workoutLogs)){
+    p.workoutLogs.forEach(lg=>{
+      if(!lg || !lg.date) return;
+      state.workoutLogByDate[lg.date] = {
+        workoutId: lg.workoutId || state.activeWorkoutId,
+        label: lg.label || 'Treino',
+        doneSets: Number(lg.doneSets ?? 1),
+        totalSets: Number(lg.totalSets ?? 1),
+        manual: !!lg.manual
+      };
+    });
+    if(p.workoutLogs.length) changes.push(`${p.workoutLogs.length} treino(s) anteriores`);
+  }
   if(p.trainedDate && /^\d{4}-\d{2}-\d{2}$/.test(p.trainedDate)){
-    state.workoutLogByDate[p.trainedDate] = { workoutId: state.activeWorkoutId, label: cur().label, doneSets: 1, totalSets: 1, manual: true };
+    state.workoutLogByDate[p.trainedDate] = { workoutId: state.activeWorkoutId, label: cur()?.label||'Treino', doneSets: 1, totalSets: 1, manual: true };
     changes.push(`treino ${br(p.trainedDate)}`);
   }
 
+  // 11. PRs importados
+  if(p.exercisePRs && typeof p.exercisePRs === 'object'){
+    Object.assign(state.exercisePRs, p.exercisePRs);
+  }
+
+  return changes;
+}
+
+function applyGeminiPayload(){
+  const raw = $('geminiIn').value.trim();
+  if(!raw) return toast('Cole o JSON do Gemini primeiro');
+  let p;
+  try{ p = parseGeminiJSON(raw); }
+  catch(e){ return toast('JSON inválido — copie o bloco completo do Gemini'); }
+
+  const changes = applyPayloadObject(p);
   if(!changes.length) return toast('Nenhum campo reconhecido no JSON');
   seedPRs();
   save();
   $('geminiIn').value = '';
   init();
   toast('Importado: ' + changes.join(', '));
+}
+
+/* ================= MODAIS DE DIA & PERFIL ================= */
+function openDayModal(dayId){
+  editingDayId = dayId || null;
+  const isEdit = !!editingDayId && !!state.workouts[editingDayId];
+  $('dDayTitle').textContent = isEdit ? 'Editar dia de treino' : 'Novo dia de treino';
+  $('dayLbl').value = isEdit ? state.workouts[editingDayId].label : '';
+  $('daySub').value = isEdit ? (state.workouts[editingDayId].subtitle || '') : '';
+  $('dayDelBtn').classList.toggle('hidden', !isEdit);
+  $('daySaveBtn').style.gridColumn = isEdit ? 'span 1' : 'span 2';
+  $('dDay').showModal();
+  setTimeout(()=>$('dayLbl').focus(), 60);
+}
+
+function renderProfileRestPills(){
+  $('pfRestDays').innerHTML = DOW_SHORT.map((lbl,idx)=>{
+    const on = tempRestDays.includes(idx);
+    return `<button type="button" class="sm${on?' pri':''}" style="padding:0;min-height:38px" data-a="toggleRestDow" data-i="${idx}">${lbl.slice(0,3)}</button>`;
+  }).join('');
+}
+
+function openProfileModal(){
+  $('pfName').value = state.profile?.name || '';
+  $('pfHeight').value = state.profile?.height || '';
+  $('pfKcal').value = state.goals.kcal;
+  $('pfProt').value = state.goals.prot;
+  $('pfWater').value = state.goals.water || 2500;
+  tempRestDays = [...getRestDays()];
+  renderProfileRestPills();
+  $('dProfile').showModal();
 }
 
 /* ================= CRONÔMETRO ================= */
@@ -1299,6 +1698,67 @@ const A = {
     save(); videoToggleUI(); exercises();
     toast(state.showVideos ? 'Vídeos ativados (sob demanda)' : 'Vídeos ocultos');
   },
+  openProfile(){ openProfileModal(); },
+  toggleRestDow(b){
+    const idx = +b.dataset.i;
+    if(tempRestDays.includes(idx)) tempRestDays = tempRestDays.filter(x=>x!==idx);
+    else tempRestDays.push(idx);
+    renderProfileRestPills();
+  },
+  saveProfile(){
+    state.profile = {
+      name: $('pfName').value.trim(),
+      height: $('pfHeight').value.trim(),
+      restDays: [...tempRestDays].sort()
+    };
+    state.goals = {
+      kcal: parseInt($('pfKcal').value, 10) || state.goals.kcal,
+      prot: parseInt($('pfProt').value, 10) || state.goals.prot,
+      water: parseInt($('pfWater').value, 10) || state.goals.water
+    };
+    save(); $('dProfile').close(); init(); toast('Preferências salvas');
+  },
+
+  /* Dias de Treino & Modelos */
+  openNewDay(){ openDayModal(null); },
+  openEditDay(){ if(state.activeWorkoutId) openDayModal(state.activeWorkoutId); },
+  saveDay(){
+    const label = $('dayLbl').value.trim();
+    if(!label) return $('dayLbl').focus();
+    const subtitle = $('daySub').value.trim();
+    if(editingDayId && state.workouts[editingDayId]){
+      state.workouts[editingDayId].label = label;
+      state.workouts[editingDayId].subtitle = subtitle;
+      toast('Treino atualizado');
+    }else{
+      const id = 'w_' + Date.now();
+      state.workouts[id] = { label, subtitle, exercises: [] };
+      state.activeWorkoutId = id;
+      toast(`Treino "${label}" criado`);
+    }
+    save(); $('dDay').close(); workout(); renderCatalog();
+  },
+  delDay(){
+    if(!editingDayId || !state.workouts[editingDayId]) return;
+    const lbl = state.workouts[editingDayId].label;
+    $('dDay').close();
+    ask('Excluir dia de treino', `Deseja excluir "${lbl}" e todos os exercícios dele?`, ()=>{
+      delete state.workouts[editingDayId];
+      const rem = workoutKeys();
+      state.activeWorkoutId = rem[0] || '';
+      save(); workout(); renderCatalog(); toast('Treino excluído');
+    });
+  },
+  openTemplates(){ $('dTpl').showModal(); },
+  applyTpl(b){
+    const tpl = WORKOUT_TEMPLATES[b.dataset.id];
+    if(!tpl) return;
+    state.workouts = clone(tpl);
+    state.activeWorkoutId = Object.keys(state.workouts)[0];
+    save(); $('dTpl').close(); workout(); renderCatalog();
+    toast('Modelo carregado! Edite como quiser');
+  },
+
   day(b){ state.activeWorkoutId = b.dataset.w; query = $('q').value = ''; save(); workout(); },
   done(b, ex){
     const sIdx = b.closest('[data-s]').dataset.s;
@@ -1360,25 +1820,26 @@ const A = {
     save(); workout(); $('dEdit').close(); toast('Exercício atualizado');
   },
   reset(){
-    ask('Resetar checks', `Desmarcar as séries de ${cur().label}? Suas cargas serão salvas como referência ("ant:") para o próximo treino.`, ()=>{
-      cur().exercises.forEach(e=>{
+    const c = cur();
+    if(!c) return;
+    ask('Resetar checks', `Desmarcar as séries de ${c.label}? Suas cargas serão salvas como referência ("ant:") para o próximo treino.`, ()=>{
+      c.exercises.forEach(e=>{
         e.prevSets = e.sets.map((s, idx)=>{
           const old = e.prevSets && e.prevSets[idx];
           return (s.kg || s.reps) ? { kg: s.kg, reps: s.reps } : (old || { kg: '', reps: '' });
         });
-        e.sets.forEach(s=>{
-          checkExercisePR(e, s, false);
-          s.done = false;
-        });
+        e.sets.forEach(s=>{ checkExercisePR(e, s, false); s.done = false; });
       });
       save(); workout(); toast('Checks resetados · cargas anteriores salvas');
     });
   },
   addEx(){
+    const c = cur();
+    if(!c) return toast('Crie um dia de treino primeiro');
     const name = $('nName').value.trim();
     if(!name) return toast('Digite o nome do exercício');
     const n = Math.max(1, Math.min(8, parseInt($('nSets').value||'3', 10)));
-    cur().exercises.push({
+    c.exercises.push({
       id: 'ex_' + Date.now(),
       name,
       note: $('nNote').value.trim(),
@@ -1388,7 +1849,18 @@ const A = {
     $('nName').value = $('nNote').value = $('nVideo').value = query = $('q').value = '';
     save(); workout(); toast('Exercício adicionado');
   },
+
+  /* Mobilidade */
   mob(b){ const m = state.mobilityByDate[day()] ||= {}; m[b.dataset.id] = !m[b.dataset.id]; save(); mobility(); },
+  addMobItem(){
+    const title = $('mobNewTitle').value.trim();
+    if(!title) return toast('Digite o nome do alongamento');
+    state.mobilityItems.push({ id: 'mob_' + Date.now(), title, sub: $('mobNewSub').value.trim() });
+    $('mobNewTitle').value = $('mobNewSub').value = '';
+    save(); mobility(); toast('Item de mobilidade adicionado');
+  },
+  rmMobItem(b){ state.mobilityItems.splice(+b.dataset.i, 1); save(); mobility(); },
+  loadMobDefault(){ state.mobilityItems = clone(BASIC_MOBILITY); save(); mobility(); toast('Rotina básica carregada'); },
 
   /* Calendário */
   calPrev(){ calMonth--; if(calMonth<0){calMonth=11;calYear--} renderCalendar(); },
@@ -1397,7 +1869,7 @@ const A = {
   toggleCalDay(b){
     const iso = b.dataset.id;
     if(isTrained(iso)){ delete state.workoutLogByDate[iso]; toast(`Dia ${br(iso)} desmarcado`); }
-    else{ state.workoutLogByDate[iso] = { workoutId: state.activeWorkoutId, label: cur().label, doneSets: 1, totalSets: 1, manual: true }; toast(`Treino marcado em ${br(iso)}`); }
+    else{ state.workoutLogByDate[iso] = { workoutId: state.activeWorkoutId, label: cur()?.label||'Treino concluído', doneSets: 1, totalSets: 1, manual: true }; toast(`Treino marcado em ${br(iso)}`); }
     save(); renderCalendar();
   },
 
@@ -1405,9 +1877,14 @@ const A = {
   catGrp(b){ catGroup = b.dataset.id; renderCatalog(); },
   addCat(b){
     const item = CATALOG[+b.dataset.i];
-    const targetId = $('catTargetDay').value || state.activeWorkoutId;
+    if(!item) return;
+    let targetId = $('catTargetDay').value;
+    if(!targetId || targetId === '__auto__' || !state.workouts[targetId]){
+      targetId = 'treino_a';
+      state.workouts[targetId] = { label: 'Treino A', subtitle: 'Minha ficha', exercises: [] };
+      state.activeWorkoutId = targetId;
+    }
     const w = state.workouts[targetId];
-    if(!item || !w) return;
     w.exercises.push({
       id: 'ex_' + Date.now() + '_' + Math.floor(Math.random()*999),
       name: item.name,
@@ -1420,7 +1897,7 @@ const A = {
   },
 
   /* Refeições & Balança & Água */
-  quick(b){ openGramModal(MEAL_PRESETS[+b.dataset.i]); },
+  quick(b){ openGramModal(getPresets()[+b.dataset.i]); },
   setGram(b){ $('gQty').value = b.dataset.i; updateGramPreview(); },
   confirmGram(){
     const m = calcGramMacros();
@@ -1428,6 +1905,25 @@ const A = {
     pushMeal(m);
     $('dGram').close();
     toast(`Adicionado: ${m.name}`);
+  },
+  addPreset(){
+    const name = $('pName').value.trim();
+    if(!name) return toast('Informe o nome do atalho');
+    const baseQty = parseFloat($('pBase').value) || 100;
+    const unit = $('pUnit').value || 'g';
+    const list = clone(getPresets());
+    list.push({
+      name, unit, baseQty,
+      quick: unit === 'porção' ? [0.5, 1, 2] : [baseQty, baseQty*1.5, baseQty*2],
+      kcal: parseFloat($('pKcal').value)||0,
+      prot: parseFloat($('pProt').value)||0,
+      carb: parseFloat($('pCarb').value)||0,
+      fat: parseFloat($('pFat').value)||0,
+      hint: `Base ${baseQty}${unit}`
+    });
+    state.mealPresets = list;
+    ['pName','pKcal','pProt','pCarb','pFat'].forEach(id=>$(id).value='');
+    save(); renderPresets(); toast('Atalho personalizado salvo');
   },
   addMeal(){
     const name = $('mName').value.trim();
@@ -1454,9 +1950,9 @@ const A = {
   },
   goals(){
     state.goals = {
-      kcal: parseInt($('cK').value, 10) || 2100,
-      prot: parseInt($('cP').value, 10) || 155,
-      water: parseInt($('cW').value, 10) || 3000
+      kcal: parseInt($('cK').value, 10) || 2000,
+      prot: parseInt($('cP').value, 10) || 120,
+      water: parseInt($('cW').value, 10) || 2500
     };
     save(); meals(); toast('Metas atualizadas');
   },
@@ -1502,8 +1998,10 @@ const A = {
   },
   import(){ $('file').click(); },
   wipe(){
-    ask('Resetar dados', 'Isso apagará seus registros atuais e voltará ao padrão inicial.', ()=>{
-      state = clone(DEFAULT_STATE); seedPRs(); save(); init(); toast('Dados resetados');
+    ask('Zerar app completamente', 'Isso apagará todos os seus dados, fichas e registros deste aparelho, deixando o app zerado.', ()=>{
+      localStorage.removeItem(STORAGE_KEY);
+      state = clone(DEFAULT_STATE);
+      save(); init(); toast('App zerado com sucesso');
     });
   },
 
@@ -1533,7 +2031,7 @@ document.addEventListener('click', e=>{
   if(!b) return;
   const c = b.closest('article'), w = c && c.dataset.w;
   const fn = A[b.dataset.a];
-  if(fn) fn(b, c && state.workouts[w].exercises[c.dataset.e], w);
+  if(fn) fn(b, c && state.workouts[w]?.exercises[c.dataset.e], w);
 });
 
 document.addEventListener('keydown', e=>{
@@ -1562,8 +2060,12 @@ $('incPrompt').onchange = ()=> report();
 $('file').onchange = e => {
   const f = e.target.files[0]; if(!f) return;
   f.text().then(txt=>{
-    const p = JSON.parse(txt); if(!p.workouts) throw 0;
-    state = withDefaults(p); seedPRs(); save(); init(); toast('Backup restaurado');
+    const p = JSON.parse(txt);
+    if(!p || typeof p !== 'object') throw 0;
+    const changes = applyPayloadObject(p);
+    if(!changes.length) throw 0;
+    seedPRs(); save(); init();
+    toast('Arquivo importado: ' + changes.join(', '));
   }).catch(()=>toast('Arquivo JSON inválido'));
   e.target.value = '';
 };
@@ -1572,8 +2074,8 @@ function init(){
   seedPRs();
   theme();
   videoToggleUI();
-  $('today').textContent = `${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][new Date().getDay()]}, ${br(day())}`;
-  $('presets').innerHTML = MEAL_PRESETS.map((p,i)=>`<button class="sm" data-a="quick" data-i="${i}">+ ${esc(p.name)}</button>`).join('');
+  headerUI();
+  renderPresets();
   workout();
   renderCatalog();
   meals();
