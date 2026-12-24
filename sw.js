@@ -1,4 +1,4 @@
-const CACHE = 'guia-v3';
+const CACHE = 'guia-v3.1';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
